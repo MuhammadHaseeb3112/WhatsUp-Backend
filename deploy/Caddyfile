@@ -96,3 +96,17 @@
 
 	reverse_proxy blog-web:8000
 }
+
+# StockPulse POS: a separate project on the same server. Its nginx container
+# joins the shared "edge" network as stockpulse-frontend.
+stockpulse-pos.duckdns.org {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	reverse_proxy stockpulse-frontend:80
+}
